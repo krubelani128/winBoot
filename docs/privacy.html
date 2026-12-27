@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — winBoot</title>
+  <link rel="icon" type="image/png" href="winboot_logo.png" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    .back {
+      display: inline-block;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 26px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .updated {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 1.08rem;
+      margin: 22px 0 8px;
+      color: var(--primary);
+    }
+
+    p, li {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-top: 6px;
+      display: grid;
+      gap: 6px;
+    }
+
+    code {
+      background: rgba(148, 163, 184, 0.12);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="back" href="index.html">&larr; Back to winBoot</a>
+    <article class="card">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Effective date: December 27, 2026 &middot; App: winBoot (<code>com.winboot.usb</code>)</p>
+
+      <h2>1. Zero Data Collection</h2>
+      <p>
+        <strong>winBoot does not collect, store, track, or transmit any personal data, analytics, crash reports, or device identifiers.</strong>
+        The app does not even request the Android <code>INTERNET</code> permission, so all operations run 100% locally and offline on your device.
+      </p>
+
+      <h2>2. Local Files &amp; USB Drives</h2>
+      <ul>
+        <li>ISO/image files you select are read directly on-device via Android's Storage Access Framework solely to inspect, verify checksums, or write them to your selected USB drive.</li>
+        <li>USB access is requested only while the app is open and used to format, diagnose, or write bootable media to the USB drive you choose.</li>
+        <li>Process logs are stored locally on your device only so you can view, copy, or share them yourself if needed. Cloud backup is disabled (<code>allowBackup="false"</code>).</li>
+      </ul>
+
+      <h2>3. Permissions Used</h2>
+      <ul>
+        <li><strong>USB Host (<code>android.hardware.usb.host</code>):</strong> Communicates with connected USB flash drives over OTG.</li>
+        <li><strong>Foreground Service &amp; Wake Lock:</strong> Keeps long USB write operations running reliably without interruption.</li>
+        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Displays live progress while writing a USB drive.</li>
+      </ul>
+
+      <h2>4. Third-Party Services &amp; Ads</h2>
+      <p>
+        winBoot contains <strong>no ads</strong>, <strong>no subscriptions</strong>, <strong>no third-party SDKs</strong>, and <strong>no account sign-in</strong>.
+      </p>
+
+      <h2>5. Contact</h2>
+      <p>
+        For questions about this policy or the app, please open an issue on the project repository:
+        <a href="https://github.com/krubelani128/winBoot/issues" style="color: #38bdf8;">github.com/krubelani128/winBoot/issues</a>.
+      </p>
+    </article>
+  </main>
+</body>
+</html>

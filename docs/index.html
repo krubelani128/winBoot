@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>winBoot — Bootable USB Creator for Android</title>
+  <meta name="description" content="Ad-free, no-root Android app for creating bootable Windows, Linux, recovery, and compressed OS USB drives directly over USB OTG." />
+  <link rel="icon" type="image/png" href="winboot_logo.png" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-glow: rgba(56, 189, 248, 0.14);
+      --surface: #111827;
+      --surface-2: #172133;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --primary-text: #062033;
+      --secondary: #818cf8;
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.1);
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(ellipse 70% 420px at 50% -60px, var(--bg-glow), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 40px 20px 56px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 20px 0 36px;
+    }
+
+    .logo {
+      width: 104px;
+      height: 104px;
+      border-radius: 26px;
+      box-shadow: 0 18px 48px rgba(56, 189, 248, 0.25), 0 0 0 1px rgba(56, 189, 248, 0.22);
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .tagline {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: var(--primary-text);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.32);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 36px rgba(14, 165, 233, 0.44);
+    }
+
+    .meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .meta span {
+      margin: 0 6px;
+      opacity: 0.5;
+    }
+
+    section {
+      margin-top: 32px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .safety {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+
+    .safety h2 {
+      color: var(--danger);
+      margin-bottom: 8px;
+      font-size: 1.08rem;
+    }
+
+    .safety p {
+      color: #fecaca;
+      font-size: 0.94rem;
+    }
+
+    .steps {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .steps ol {
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .steps strong {
+      color: var(--text);
+    }
+
+    .notice-pill {
+      display: inline-block;
+      margin-top: 22px;
+      font-size: 0.85rem;
+      color: #a5b4fc;
+      background: rgba(129, 140, 248, 0.1);
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 28px 16px 40px;
+      }
+      .btn-primary {
+        width: 100%;
+      }
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <img src="winboot_logo.png" alt="winBoot Logo" class="logo" />
+      <div class="badge">v1.0.1 &middot; Latest Release</div>
+      <h1>winBoot</h1>
+      <p class="tagline">
+        An ad-free, no-root Android app for creating bootable Windows, Linux, recovery, and compressed OS USB drives directly over <strong>USB OTG</strong>.
+      </p>
+
+      <div class="cta-group">
+        <a class="btn-primary" href="downloads/winBoot-v1.0.1-release.apk" download="winBoot-v1.0.1-release.apk">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Download APK (2.7 MB)
+        </a>
+      </div>
+
+      <p class="meta">
+        Android 8.0+ <span>&bull;</span> USB OTG Required <span>&bull;</span> 100% Offline <span>&bull;</span> No Root
+      </p>
+      <div class="notice-pill">No ads &middot; No account &middot; No internet permission</div>
+    </header>
+
+    <section class="safety" aria-labelledby="safety-title">
+      <h2 id="safety-title">Safety Notice</h2>
+      <p>
+        Creating a bootable USB drive or formatting <strong>permanently erases all data</strong> on the selected USB flash drive. Keep your phone battery above <strong>50%</strong>, use a reliable USB OTG adapter, and <strong>do not disconnect the USB drive while writing</strong> — abrupt disconnection can corrupt or damage the drive.
+      </p>
+    </section>
+
+    <section aria-labelledby="highlights-title">
+      <h2 id="highlights-title">Highlights</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Universal (NTFS + UEFI:NTFS)</h3>
+          <p>Copy &gt;4 GB <code>install.esd</code> / <code>install.wim</code> and custom AIO images without splitting, with both UEFI and Legacy BIOS support.</p>
+        </article>
+        <article class="card">
+          <h3>FAT32 + WIM Splitting</h3>
+          <p>Automatically splits &gt;4 GB <code>sources/install.wim</code> files into FAT32-compatible <code>.swm</code> parts.</p>
+        </article>
+        <article class="card">
+          <h3>Raw dd Mode</h3>
+          <p>Write hybrid Linux/recovery ISOs and compressed <code>.gz</code>, <code>.xz</code>, and <code>.zip</code> images with read-back verification.</p>
+        </article>
+        <article class="card">
+          <h3>Windows Options (autounattend.xml)</h3>
+          <p>Optional, off-by-default setup tweaks for local account, requirements bypass, privacy defaults, BitLocker, and wireless setup.</p>
+        </article>
+        <article class="card">
+          <h3>Format &amp; Diagnostics</h3>
+          <p>Format USB drives as FAT32, exFAT, or NTFS 3.1. Includes Deep Clean, Check Blocks (Quick / Full), and ISO checksum verifier.</p>
+        </article>
+        <article class="card">
+          <h3>Built-in Guards</h3>
+          <p>Battery &gt;50% gate, foreground progress notification, Back-gesture lock during writes, and copy/share logs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="install-title">
+      <h2 id="install-title">How to Install</h2>
+      <div class="steps">
+        <ol>
+          <li>Tap <strong>Download APK</strong> above to save <code>winBoot-v1.0.1-release.apk</code> to your Android phone.</li>
+          <li>Open the downloaded file and allow <strong>Install unknown apps</strong> for your browser or file manager if prompted.</li>
+          <li>Open <strong>winBoot</strong>, select your ISO image, connect a USB flash drive via OTG, and start.</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer>
+      <div>winBoot v1.0.1 &middot; Offline USB OTG utility</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://github.com/krubelani128/winBoot">Source &amp; Licenses (GPLv2)</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

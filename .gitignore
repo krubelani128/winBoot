@@ -10,4 +10,5 @@ build/
 app/build/
 .DS_Store
 *.apk
+!docs/downloads/*.apk
 *.aab
