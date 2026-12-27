@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">winBoot</string>
+    <string name="notification_channel_name">USB Flashing Progress</string>
+    <string name="notification_channel_desc">Shows live progress while preparing a bootable Windows USB drive.</string>
+</resources>
