@@ -128,6 +128,24 @@
       opacity: 0.5;
     }
 
+    .dl-count {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .dl-count.visible {
+      display: inline-flex;
+    }
+
     section {
       margin-top: 32px;
     }
@@ -264,7 +282,7 @@
       </p>
 
       <div class="cta-group">
-        <a class="btn-primary" href="downloads/winBoot-v1.0.1-release.apk" download="winBoot-v1.0.1-release.apk">
+        <a id="download-btn" class="btn-primary" href="downloads/winBoot-v1.0.1-release.apk" download="winBoot-v1.0.1-release.apk">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="7 10 12 15 17 10" />
@@ -277,6 +295,7 @@
       <p class="meta">
         Android 8.0+ <span>&bull;</span> USB OTG Required <span>&bull;</span> 100% Offline <span>&bull;</span> No Root
       </p>
+      <div><span id="download-count" class="dl-count" aria-live="polite"></span></div>
       <div class="notice-pill">No ads &middot; No account &middot; No internet permission</div>
     </header>
 
@@ -336,5 +355,37 @@
       </div>
     </footer>
   </main>
+  <script>
+    (async function () {
+      const apiUrl = "https://api.github.com/repos/krubelani128/winBoot/releases/latest";
+      try {
+        const res = await fetch(apiUrl, { headers: { Accept: "application/vnd.github+json" } });
+        if (!res.ok) return;
+        const release = await res.json();
+        const assets = Array.isArray(release.assets) ? release.assets : [];
+        const apk = assets.find((a) => typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk"));
+        if (!apk || !apk.browser_download_url) return;
+
+        const btn = document.getElementById("download-btn");
+        if (btn) {
+          btn.href = apk.browser_download_url;
+          btn.removeAttribute("download");
+        }
+
+        const total = assets
+          .filter((a) => typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk"))
+          .reduce((sum, a) => sum + (Number(a.download_count) || 0), 0);
+
+        const countEl = document.getElementById("download-count");
+        if (countEl) {
+          const label = total === 1 ? "1 download" : `${total.toLocaleString()} downloads`;
+          countEl.textContent = label;
+          countEl.classList.add("visible");
+        }
+      } catch (_) {
+        // Keep direct fallback download link if GitHub API is unreachable.
+      }
+    })();
+  </script>
 </body>
 </html>
