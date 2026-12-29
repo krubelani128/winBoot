@@ -16,6 +16,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -29,6 +30,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -116,8 +118,14 @@ fun WinBootApp(viewModel: MainViewModel = viewModel()) {
     val state by viewModel.uiState.collectAsState()
     var activeTab by rememberSaveable { mutableStateOf(AppTab.CREATE) }
     var showBackWhileRunningDialog by remember { mutableStateOf(false) }
+    var showAboutDialog by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val activity = remember(context) { context.findActivity() }
+    val appVersion = remember(context) {
+        runCatching {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: ""
+        }.getOrDefault("")
+    }
 
     LaunchedEffect(state.returnToStartTick) {
         if (state.returnToStartTick > 0) {
@@ -139,6 +147,7 @@ fun WinBootApp(viewModel: MainViewModel = viewModel()) {
     BackHandler(enabled = true) {
         when {
             showBackWhileRunningDialog -> showBackWhileRunningDialog = false
+            showAboutDialog -> showAboutDialog = false
             state.showCancelConfirmDialog -> viewModel.dismissCancelConfirmDialog()
             state.showXmlPreviewDialog -> viewModel.setShowXmlPreview(false)
             state.showConfirmDialog -> viewModel.dismissConfirmDialog()
@@ -197,6 +206,24 @@ fun WinBootApp(viewModel: MainViewModel = viewModel()) {
                         enabled = !state.progress.isRunning
                     ) {
                         Icon(Icons.Default.Refresh, contentDescription = "Refresh USB drives")
+                    }
+                    Surface(
+                        onClick = { showAboutDialog = true },
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.primaryContainer,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)),
+                        modifier = Modifier
+                            .padding(end = 10.dp)
+                            .size(34.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Text(
+                                text = "KB",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        }
                     }
                 }
             )
@@ -298,9 +325,93 @@ fun WinBootApp(viewModel: MainViewModel = viewModel()) {
                     onClearPreviousLogs = { viewModel.clearPreviousLogs() }
                 )
 
-                AppTab.GUIDE -> BootGuideScreen()
+                AppTab.GUIDE -> BootGuideScreen(appVersion = appVersion)
             }
         }
+    }
+
+    if (showAboutDialog) {
+        AlertDialog(
+            onDismissRequest = { showAboutDialog = false },
+            title = {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.winboot_logo),
+                        contentDescription = "winBoot logo",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                    )
+                    Column {
+                        Text("winBoot", fontWeight = FontWeight.Bold)
+                        if (appVersion.isNotBlank()) {
+                            Text(
+                                text = "Version $appVersion",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(
+                        text = "Ad-free, no-root, 100% offline USB bootable drive creator for Android.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    HorizontalDivider()
+                    Text(
+                        text = "About Me",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Surface(
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)),
+                            modifier = Modifier.size(42.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Text(
+                                    text = "KB",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                            }
+                        }
+                        Column {
+                            Text(
+                                text = "Krutarth Belani",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = "Creator of winBoot",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showAboutDialog = false }) {
+                    Text("Close")
+                }
+            }
+        )
     }
 
     if (state.showCustomizeDialog) {
@@ -1874,7 +1985,7 @@ private fun LogsScreen(
 }
 
 @Composable
-private fun BootGuideScreen() {
+private fun BootGuideScreen(appVersion: String = "") {
     val keys = listOf(
         "Dell" to "F12 (Boot Menu) / F2 (BIOS)",
         "HP" to "F9 (Boot Menu) / F10 (BIOS)",
@@ -1923,6 +2034,54 @@ private fun BootGuideScreen() {
                         ) {
                             Text(brand, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodySmall)
                             Text(key, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+        }
+        item {
+            Card(
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text("About Me", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Surface(
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)),
+                            modifier = Modifier.size(44.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Text(
+                                    text = "KB",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                            }
+                        }
+                        Column {
+                            Text(
+                                text = "Krutarth Belani",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = buildString {
+                                    append("Creator of winBoot")
+                                    if (appVersion.isNotBlank()) append(" • v$appVersion")
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                     }
                 }
