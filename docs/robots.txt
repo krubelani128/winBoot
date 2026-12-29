@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://krubelani128.github.io/winBoot/sitemap.xml
