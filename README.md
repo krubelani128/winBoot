@@ -4,9 +4,11 @@
   <img src="playstore_icon_512.png" alt="winBoot logo" width="112" height="112" />
 </p>
 
-An ad-free, no-root Android app (**Kotlin**, **Jetpack Compose**, **Material 3**, and **NDK C/JNI**) for creating bootable Windows (official & custom AIO), Linux, recovery, and compressed OS USB drives directly over **USB OTG**.
+An ad-free, no-subscription, no-root Android app (**Kotlin**, **Jetpack Compose**, **Material 3**, and **NDK C/JNI**) for creating bootable Windows (official & custom AIO), Linux, recovery, and compressed OS USB drives directly over **USB OTG**.
 
-**Current release:** `v1.0.1` (`versionCode = 4`, `com.winboot.usb`)
+**Download:** https://krubelani128.github.io/winBoot/  
+**Current release:** `v1.0.2` (`versionCode = 5`, `com.winboot.usb`)  
+**Creator:** Krutarth Belani
 
 ## Features
 
