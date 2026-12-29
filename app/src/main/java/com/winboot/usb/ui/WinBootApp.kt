@@ -46,6 +46,7 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.Usb
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -207,23 +208,13 @@ fun WinBootApp(viewModel: MainViewModel = viewModel()) {
                     ) {
                         Icon(Icons.Default.Refresh, contentDescription = "Refresh USB drives")
                     }
-                    Surface(
-                        onClick = { showAboutDialog = true },
-                        shape = CircleShape,
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)),
-                        modifier = Modifier
-                            .padding(end = 10.dp)
-                            .size(34.dp)
+                    IconButton(
+                        onClick = { showAboutDialog = true }
                     ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(
-                                text = "KB",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                        }
+                        Icon(
+                            Icons.Outlined.Info,
+                            contentDescription = "About winBoot and creator"
+                        )
                     }
                 }
             )
