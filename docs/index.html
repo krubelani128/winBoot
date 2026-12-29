@@ -275,14 +275,14 @@
   <main class="container">
     <header class="hero">
       <img src="winboot_logo.png" alt="winBoot Logo" class="logo" />
-      <div class="badge">v1.0.1 &middot; Latest Release</div>
+      <div class="badge">v1.0.2 &middot; Latest Release</div>
       <h1>winBoot</h1>
       <p class="tagline">
         An ad-free, no-root Android app for creating bootable Windows, Linux, recovery, and compressed OS USB drives directly over <strong>USB OTG</strong>.
       </p>
 
       <div class="cta-group">
-        <a id="download-btn" class="btn-primary" href="downloads/winBoot-v1.0.1-release.apk" download="winBoot-v1.0.1-release.apk">
+        <a id="download-btn" class="btn-primary" href="downloads/winBoot-v1.0.2-release.apk" download="winBoot-v1.0.2-release.apk">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="7 10 12 15 17 10" />
@@ -340,7 +340,7 @@
       <h2 id="install-title">How to Install</h2>
       <div class="steps">
         <ol>
-          <li>Tap <strong>Download APK</strong> above to save <code>winBoot-v1.0.1-release.apk</code> to your Android phone.</li>
+          <li>Tap <strong>Download APK</strong> above to save <code>winBoot-v1.0.2-release.apk</code> to your Android phone.</li>
           <li>Open the downloaded file and allow <strong>Install unknown apps</strong> for your browser or file manager if prompted.</li>
           <li>Open <strong>winBoot</strong>, select your ISO image, connect a USB flash drive via OTG, and start.</li>
         </ol>
@@ -348,7 +348,7 @@
     </section>
 
     <footer>
-      <div>winBoot v1.0.1 &middot; Offline USB OTG utility</div>
+      <div>winBoot v1.0.2 &middot; Offline USB OTG utility</div>
       <div class="footer-links">
         <a href="privacy.html">Privacy Policy</a>
         <a href="https://github.com/krubelani128/winBoot">Source &amp; Licenses (GPLv2)</a>
@@ -357,7 +357,7 @@
   </main>
   <script>
     (async function () {
-      const apiUrl = "https://api.github.com/repos/krubelani128/winBoot/releases/latest";
+      const apiUrl = "https://api.github.com/repos/krubelani128/winBoot/releases/tags/v1.0.2";
       try {
         const res = await fetch(apiUrl, { headers: { Accept: "application/vnd.github+json" } });
         if (!res.ok) return;
